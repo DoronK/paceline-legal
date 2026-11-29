@@ -66,7 +66,8 @@ class HubTests(unittest.TestCase):
 
     def test_play_destination_and_referrer_unchanged(self):
         links = [url for url, _, _ in self.hub.links if url.startswith('https://play.google.com/')]
-        self.assertEqual(links, ['https://play.google.com/store/apps/details?id=com.dk.paceline&referrer=ref%3Dseo-hub%26utm_source%3Dseo%26utm_medium%3Dhub'])
+        # Header "Get the app" and the in-page CTA share one attribution.
+        self.assertEqual(links, ['https://play.google.com/store/apps/details?id=com.dk.paceline&referrer=ref%3Dseo-hub%26utm_source%3Dseo%26utm_medium%3Dhub'] * 2)
         self.assertNotIn('<script', self.text.lower())
 
     def test_sample_scope_and_existing_guidance_remain(self):
