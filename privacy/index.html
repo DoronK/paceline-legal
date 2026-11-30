@@ -375,7 +375,7 @@
       Paceline
     </div>
     <a class="masthead-nav" href="/training-plans/">Training plans</a>
-    <div class="masthead-meta">Privacy Policy<br>Last updated Nov 29, 2026</div>
+    <div class="masthead-meta">Privacy Policy<br>Last updated Nov 30, 2026</div>
   </header>
 
   <div class="hero">
@@ -593,7 +593,10 @@
             All of these are optional and off by default; declining any of
             them doesn't affect the rest of the app. Health data is used only
             to provide these features — never for advertising, never sold,
-            and never shared with anyone. We look at health and fitness
+            and never shared with anyone, except that the coach chat, if you
+            turn it on, sends your training plan to Anthropic as described
+            under <em>Coach chat</em>; the runs and readings themselves are
+            not sent. We look at health and fitness
             records only in aggregate: nobody at Paceline reads an individual
             runner's records unless you ask us to (for example, in a support
             request), or where needed to keep the service secure or to comply
@@ -640,7 +643,8 @@
             it with advertisers or data brokers, and we don't use it, or
             anything derived from it, to train, evaluate or improve AI
             models. No Garmin data is sent to Anthropic or to any other AI
-            service. The only other party that handles it is our backend
+            service. If your account is connected to Garmin, the coach chat
+            sends no part of your training plan. The only other party that handles it is our backend
             provider, Supabase, which stores it for us. You can disconnect
             Garmin at any time in the app or in your Garmin Connect account
             settings; disconnecting deletes the access token and stops all
@@ -715,9 +719,72 @@
             account ID, location, health data or free text. The model
             returns planning numbers that our server turns into your plan.
             Anthropic acts as our data processor. The standard plan option
-            makes no such call. Settings the coach suggested from your
-            Health Connect or Garmin runs are never sent to Anthropic, even
-            after you confirm or change them.
+            makes no such call. For this plan option, settings the coach
+            suggested from your Health Connect or Garmin runs are never sent
+            to Anthropic, even after you confirm or change them. The coach
+            chat is separate and is described next.
+          </p>
+        </div>
+
+        <div class="field">
+          <h3>Coach chat — optional</h3>
+          <p>
+            If you turn on the coach chat, you can type questions to your
+            coach. The chat is off until you turn it on, the app shows you
+            what is sent before you do, and you can turn it off at any time
+            in the You tab.
+          </p>
+          <p>
+            When you send a message, our server passes it to Anthropic (the
+            provider of the Claude model) so it can write a reply. With your
+            message we send:
+          </p>
+          <ul>
+            <li><strong>Your current training plan as the app shows it:</strong>
+              your race type and date, your goal time if you set one, and each
+              day's session type, distance, time and pace. This is the plan
+              even when its starting settings were suggested from your Health
+              Connect runs, and it includes paces the app has since updated and
+              long runs it has trimmed.</li>
+            <li><strong>Runs you typed into Paceline yourself:</strong> their
+              date, distance and time.</li>
+            <li><strong>Your post-run check-in answers:</strong> how hard a run
+              felt and how your legs were.</li>
+            <li><strong>The last few messages of this chat,</strong> so the
+              coach can follow the conversation.</li>
+            <li>Whether you use kilometres or miles, and today's date.</li>
+          </ul>
+          <p>
+            We do <strong>not</strong> send your name, email, account ID,
+            weight or location. We do not send runs or readings that came from
+            Health Connect or Garmin: not their distance, time, pace or heart
+            rate, and not your recovery readings. A planned day you completed
+            with a synced run is simply not described to the coach. If your
+            account is connected to Garmin, we send no part of your plan at
+            all, and the coach can only discuss your check-ins.
+          </p>
+          <p>
+            Anthropic acts as our data processor and processes this only to
+            produce the reply.
+          </p>
+          <p>
+            We keep your messages and the coach's replies with your account so
+            the conversation can continue. You can delete the whole
+            conversation at any time in the You tab under Delete chat history,
+            and it is deleted when you delete your account (see
+            <em>Data retention and deletion</em>). To enforce the daily limit
+            we also keep a record that a message was sent and when; it holds
+            none of the message's content, and it too is deleted with your
+            account. Nobody at Paceline reads an individual runner's chat
+            unless you ask us to (for example, in a support request), or where
+            needed to keep the service secure or to comply with the law.
+          </p>
+          <p>You can send up to 10 messages in any 24 hours.</p>
+          <p>
+            Please don't type sensitive details you wouldn't want processed.
+            The coach explains your plan and answers questions; it does not
+            change your plan, it can be wrong, and it is not medical advice. If
+            something hurts or you feel unwell, stop and see a professional.
           </p>
         </div>
 
@@ -804,6 +871,7 @@
           <li>Generate and adjust your training plan.</li>
           <li>Suggest your plan's starting settings from your recent runs, if you share them.</li>
           <li>Adjust and explain your plan using your check-ins and your reactions to the coach's suggestions.</li>
+          <li>Answer the questions you type to the coach, if you turn the coach chat on.</li>
           <li>Sync your profile and plan across your devices.</li>
           <li>Fetch a race-day weather forecast, if you ask for one.</li>
           <li>Reply to a request you sent from our website, including a beta-access request from the earlier form.</li>
@@ -848,7 +916,7 @@
             <tbody>
               <tr><td>Supabase</td><td>Backend hosting, authentication, and database.</td></tr>
               <tr><td>Google</td><td>Sign-In (if you choose that sign-up method); Play Billing / Play Developer API, to process subscription purchases and verify subscription status; and Firebase Cloud Messaging, to deliver push reminders to your device.</td></tr>
-              <tr><td>Anthropic</td><td>Only if you use the AI-tailored plan option: your race type, experience level, goal time and schedule preferences, to propose plan parameters. No account identifier, health data or free text is sent.</td></tr>
+              <tr><td>Anthropic</td><td>Only if you use the AI-tailored plan option or turn on the coach chat. For the plan option: your race type, experience level, goal time and schedule preferences, to propose plan parameters. For the chat: your typed messages, your training plan, runs you typed in yourself and your check-in answers, to write a reply. No account identifier or location, and no runs or readings from Health Connect or Garmin.</td></tr>
               <tr><td>Garmin</td><td>Only if you connect your Garmin account: Garmin receives the workouts we send to your watch and tells us about your activities and, later, health summaries when you sync. Garmin's own privacy policy applies to the data it holds.</td></tr>
               <tr><td>Open-Meteo</td><td>Receives an approximate, rounded location, or the race city you search for and its coordinates, only when you use the race-week brief's forecast features. No account or identifying information is sent with it. Like any server, Open-Meteo sees your device's IP address, and it keeps its server logs for up to 90 days.</td></tr>
               <tr><td>Sentry (Functional Software, Inc.)</td><td>Crash and error reports, as described above.</td></tr>
@@ -878,6 +946,10 @@
             or change every suggested setting before your plan is built.
           </li>
           <li>
+            You can turn the coach chat off, and delete its history, at any
+            time in the You tab.
+          </li>
+          <li>
             You can decline the race-week weather forecast's location
             request at any time it's asked; it's never required to use
             the app.
@@ -899,8 +971,9 @@
         <p>
           We keep your account, profile, training plans, coach setup
           answers and suggestion records, post-run check-ins, the history of
-          coach suggestions and your reactions, usage events, subscription status
-          and reminder log for as long as your account exists, including
+          coach suggestions and your reactions, coach chat messages, usage
+          events, subscription status and reminder log for as long as your
+          account exists, including
           past plans you've replaced. Usage events from an install that
           never signed in are deleted after 90 days. Data kept only on your
           device (recovery summaries, heart rate and speed for each run,
@@ -914,12 +987,15 @@
           your account and all associated data from our database —
           profile, plans and past plans, coach setup answers and
           suggestion records, post-run check-ins, the history of coach
-          suggestions and your reactions, usage events (including those recorded on
+          suggestions and your reactions, coach chat messages and the
+          record of when they were sent, usage events (including those recorded on
           your phone before you signed in), subscription record, push token
           and reminder log — straight away (routine backups and logs held by our
           database provider expire on their normal schedule). The steps,
           and what is and isn't removed, are on
           <a href="/delete-account/">pacelinerun.com/delete-account</a>.
+          You can delete the coach chat history on its own in the You tab
+          under Delete chat history.
         </p>
         <p>
           If you no longer have the app, email
