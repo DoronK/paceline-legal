@@ -375,7 +375,7 @@
       Paceline
     </div>
     <a class="masthead-nav" href="/training-plans/">Training plans</a>
-    <div class="masthead-meta">Privacy Policy<br>Last updated Nov 30, 2026</div>
+    <div class="masthead-meta">Privacy Policy<br>Last updated Dec 2, 2026</div>
   </header>
 
   <div class="hero">
@@ -716,6 +716,46 @@
         </div>
 
         <div class="field">
+          <h3>Calendar feed — optional</h3>
+          <p>
+            If you turn on the calendar feed (Profile&nbsp;→&nbsp;Connections),
+            Paceline makes a private link that shows your plan in a calendar
+            app.
+          </p>
+          <p>
+            <strong>What we keep.</strong> Your phone makes a random token and
+            builds the link from it. Our server never keeps the token. It keeps
+            only a fingerprint (hash) of it, the time the link was made, and
+            roughly when a calendar app first and last fetched it. The full
+            link is kept only on your phone.
+          </p>
+          <p>
+            <strong>What the link shows.</strong> The link lists your plan's
+            workouts as all-day calendar events: the date, the workout's title,
+            and a short description. The description has the type of workout
+            (for example Easy Run or Long Run), its planned distance or
+            minutes, and a one-line summary of its steps. Rest days and skipped
+            workouts are left out. Workouts you completed stay in the feed.
+            Open workouts show from yesterday onward. It carries no name,
+            email, account ID, profile data, notes or the runs you logged.
+          </p>
+          <p>
+            <strong>Who can see it.</strong> Anyone who has the link can see
+            those workouts, so share it with care. The calendar app you add it
+            to (Google, Apple, Outlook or another) fetches the link on its own
+            schedule and handles it under its own privacy policy. Paceline
+            sends nothing to that app except through the link you added.
+          </p>
+          <p>
+            <strong>Your control.</strong> "Get a new link" makes a new token
+            and stops the old link working. "Turn off" deletes our stored
+            fingerprint, and the link stops working. Deleting your account
+            deletes it too. Our code does not write the token to our function
+            logs or to crash reports.
+          </p>
+        </div>
+
+        <div class="field">
           <h3>AI-tailored plans — optional, Paceline Pro</h3>
           <p>
             If you choose the AI-tailored plan option, our server sends
@@ -883,6 +923,7 @@
           <li>Reply to a request you sent from our website, including a beta-access request from the earlier form.</li>
           <li>Verify and grant Paceline Pro subscription access.</li>
           <li>Show you reminders you've asked for.</li>
+          <li>Show your plan in your calendar app, if you turn on the calendar feed.</li>
           <li>Check that reminders reach your phone, using whether each one was shown.</li>
           <li>Keep sign-in secure and find and fix crashes and bugs.</li>
           <li>Understand how the app is used, so we can improve it.</li>
@@ -979,7 +1020,7 @@
           We keep your account, profile, training plans, coach setup
           answers and suggestion records, post-run check-ins, the history of
           coach suggestions and your reactions, coach chat messages, usage
-          events, subscription status and reminder log for as long as your
+          events, subscription status, calendar feed link record and reminder log for as long as your
           account exists, including
           past plans you've replaced. Usage events from an install that
           never signed in are deleted after 90 days. Data kept only on your
@@ -996,8 +1037,8 @@
           suggestion records, post-run check-ins, the history of coach
           suggestions and your reactions, coach chat messages and the
           record of when they were sent, usage events (including those recorded on
-          your phone before you signed in), subscription record, push token
-          and reminder log — straight away (routine backups and logs held by our
+          your phone before you signed in), subscription record, push token,
+          calendar feed link record and reminder log — straight away (routine backups and logs held by our
           database provider expire on their normal schedule). The steps,
           and what is and isn't removed, are on
           <a href="/delete-account/">pacelinerun.com/delete-account</a>.
