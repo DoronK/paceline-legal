@@ -375,7 +375,7 @@
       Paceline
     </div>
     <a class="masthead-nav" href="/training-plans/">Training plans</a>
-    <div class="masthead-meta">Privacy Policy<br>Last updated Dec 5, 2026</div>
+    <div class="masthead-meta">Privacy Policy<br>Last updated Dec 6, 2026</div>
   </header>
 
   <div class="hero">
@@ -661,13 +661,17 @@
           <h3>Location — optional</h3>
           <p>
             If you use the race-week readiness brief (a Paceline Pro
-            feature) and tap its weather-forecast prompt, the app requests
+            feature) or turn on heat guidance on a workout, the app requests
             your device's approximate location — rounded to about 1.1&nbsp;km
-            before it ever leaves your device — and sends it to our
-            weather-data provider, Open-Meteo, to fetch a forecast for
-            race day. We don't store this location or use it for any
-            other purpose. If you decline or never tap that prompt, the
-            brief reads no location.
+            before it ever leaves your device — and sends it to our server,
+            which fetches the forecast from our weather-data provider, MET
+            Norway (the Norwegian Meteorological Institute). MET Norway
+            receives only those rounded coordinates, from our server: not
+            your account and not your device's IP address. Our server keeps
+            the forecast in memory for up to an hour, not linked to your
+            account, and doesn't store the location or use it for any other
+            purpose. If you decline or never tap that prompt, the app reads
+            no location for weather.
           </p>
           <p>
             If you record a run in the app, it asks for your device's
@@ -683,11 +687,13 @@
           </p>
           <p>
             In the same brief you can instead type your race's city to get
-            a heat-adjusted race goal. What you type is sent to
-            Open-Meteo's place search, and the chosen city's coordinates to
-            its forecast service. The chosen city (its name, coordinates
-            and time zone) and your race start time are saved with your
-            plan.
+            a heat-adjusted race goal. What you type is looked up by your
+            phone's own Android place search, which on phones with Google
+            services sends it to Google. The matching cities' coordinates go
+            to our server to look up their time zones, and the chosen city's
+            forecast comes from MET Norway as above. The chosen city (its
+            name, coordinates and time zone) and your race start time are
+            saved with your plan.
           </p>
         </div>
 
@@ -974,10 +980,11 @@
             </thead>
             <tbody>
               <tr><td>Supabase</td><td>Backend hosting, authentication, and database.</td></tr>
-              <tr><td>Google</td><td>Sign-In (if you choose that sign-up method); Play Billing / Play Developer API, to process subscription purchases and verify subscription status; and Firebase Cloud Messaging, to deliver push reminders to your device.</td></tr>
+              <tr><td>Google</td><td>Sign-In (if you choose that sign-up method); Play Billing / Play Developer API, to process subscription purchases and verify subscription status; and Firebase Cloud Messaging, to deliver push reminders to your device; and, on phones with Google services, Android's place search, which looks up the race city you type in the race-week brief.</td></tr>
               <tr><td>Anthropic</td><td>Only if you use the AI-tailored plan option or turn on the coach chat. For the plan option: your race type, experience level, goal time and schedule preferences, to propose plan parameters. For the chat: your typed messages, your training plan, runs you typed in yourself and your check-in answers, to write a reply. No account identifier or location, and no runs or readings from Health Connect or Garmin.</td></tr>
               <tr><td>Garmin</td><td>Only if you connect your Garmin account: Garmin receives the workouts we send to your watch and tells us about your activities and, later, health summaries when you sync. Garmin's own privacy policy applies to the data it holds.</td></tr>
-              <tr><td>Open-Meteo</td><td>Receives an approximate, rounded location, or the race city you search for and its coordinates, only when you use the race-week brief's forecast features. No account or identifying information is sent with it. Like any server, Open-Meteo sees your device's IP address, and it keeps its server logs for up to 90 days.</td></tr>
+              <tr><td>MET Norway (the Norwegian Meteorological Institute)</td><td>Receives an approximate, rounded location, or a race city's coordinates, from our server, only when you use a weather feature. It never receives your account, your device's IP address or anything else that identifies you. Its forecasts are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</td></tr>
+              <tr><td>Open-Meteo</td><td>Only app versions 1.19.1 and earlier, which fetch weather and the race-city search from Open-Meteo directly: it receives an approximate, rounded location, or the race city you search for and its coordinates. No account or identifying information is sent with it. Like any server, Open-Meteo sees your device's IP address, and it keeps its server logs for up to 90 days.</td></tr>
               <tr><td>Sentry (Functional Software, Inc.)</td><td>Crash and error reports, as described above.</td></tr>
               <tr><td>Cloudflare</td><td>Turnstile bot protection on sign-up, sign-in and password reset.</td></tr>
             </tbody>
