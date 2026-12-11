@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed a week of marathon training? What to do next | Paceline</title>
+<meta name="description" content="Missed a week of marathon training? What one missed week costs, what not to do, and how to get back to your plan calmly.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://pacelinerun.com/missed-a-week-marathon-training/">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paceline">
+<meta property="og:title" content="Missed a week of marathon training? What to do next | Paceline">
+<meta property="og:description" content="What one missed week of marathon training costs, what not to do, and how to get back to your plan calmly.">
+<meta property="og:url" content="https://pacelinerun.com/missed-a-week-marathon-training/">
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted, OFL-licensed (see /fonts/OFL-*.txt). Variable woff2 subsets:
+     one file per family covers every weight the page uses, so the declared
+     `font-weight` ranges are what the browser interpolates across. */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url(/fonts/inter-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url(/fonts/inter-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(/fonts/space-grotesk-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(/fonts/space-grotesk-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  /* Palette is Paceline's own AppColors, token-for-token. */
+  :root {
+    --bg: #F6F7F9;
+    --bg-alt: #F2F3F5;
+    --surface: #FFFFFF;
+    --surface-high: #F2F3F5;
+    --divider: #E4E6EB;
+    --outline: #7C8194;
+    --text-primary: #16181D;
+    --text-secondary: #62667A;
+    --text-faint: #A1A5B3;
+    --accent: #2D5BFF;
+    --accent-soft: rgba(45, 91, 255, 0.08);
+    --accent-soft-strong: rgba(45, 91, 255, 0.16);
+    --accent-glow: rgba(45, 91, 255, 0.14);
+    --bezel: #16181D;
+    --bezel-edge: rgba(255, 255, 255, 0.14);
+    --header-bg: rgba(246, 247, 249, 0.86);
+    --shadow-sm: 0 1px 2px rgba(16, 18, 29, 0.05);
+    --shadow-md: 0 10px 30px -14px rgba(16, 18, 29, 0.28);
+    --shadow-lg: 0 34px 70px -30px rgba(16, 18, 29, 0.38);
+
+    /* Electric Blue is the single accent. It stays #2D5BFF on filled
+       surfaces in *both* schemes -- same as the app's ColorScheme
+       (primary: electric, onPrimary: white, light and dark) -- because
+       white on #6485FF is only 3.31:1, under AA for a button label. */
+    --accent-solid: #2D5BFF;
+    --on-accent: #FFFFFF;
+
+    /* Workout-type identity colours, used sparingly as illustration. */
+    --easy: #34D399;
+    --tempo: #F5A524;
+    --interval: #FF5C7A;
+    --long: #2D5BFF;
+    --rest: #A1A5B3;
+
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --shell: 960px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0C10;
+      --bg-alt: #101218;
+      --surface: #16181D;
+      --surface-high: #1E2128;
+      --divider: #262932;
+      --outline: #6B7080;
+      --text-primary: #F2F3F5;
+      --text-secondary: #9296A3;
+      --text-faint: #5B5F6B;
+      --accent: #6485FF;
+      --accent-soft: rgba(100, 133, 255, 0.12);
+      --accent-soft-strong: rgba(100, 133, 255, 0.22);
+      --accent-glow: rgba(100, 133, 255, 0.20);
+      --bezel: #272B34;
+      --bezel-edge: rgba(255, 255, 255, 0.10);
+      --header-bg: rgba(11, 12, 16, 0.86);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+      --shadow-lg: 0 34px 70px -30px rgba(0, 0, 0, 0.9);
+      --rest: #5B5F6B;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; margin: 0; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .shell { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .masthead { padding: 22px 0 0; }
+  .site-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.92rem; }
+  .site-nav a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+  .site-nav a:hover { color: var(--text-primary); }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text-primary); text-decoration: none; }
+  h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.12; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  h2 { font-family: var(--font-display); font-size: 1.4rem; margin: 44px 0 8px; }
+  .checked { color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 24px; }
+  .summary { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+  .summary p { margin: 0; }
+  p, li { color: var(--text-primary); }
+  li { margin: 8px 0; }
+  ul { padding-left: 1.2rem; }
+  .point { margin: 18px 0; }
+  .point strong { font-family: var(--font-display); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--accent-solid); color: var(--on-accent); font-family: var(--font-display); font-weight: 600; text-decoration: none; margin-top: 8px; }
+  footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--divider); color: var(--text-secondary); font-size: 0.9rem; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+  .fine { color: var(--text-secondary); font-size: 0.88rem; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">
+      <img src="/img/paceline-icon.png" alt="" width="22" height="22" style="border-radius:5px">
+      Paceline
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/training-plans/">Training plans</a>
+      <a href="https://play.google.com/store/apps/details?id=com.dk.paceline&amp;referrer=ref%3Dmissed-week-marathon%26utm_source%3Dsite%26utm_medium%3Dmissed-week-marathon">Get the app</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Missed a week of marathon training? Start here.</h1>
+    <p class="checked">General training information, not medical or coaching advice. Checked 11 December 2026.</p>
+
+    <p>A missed week in marathon training feels bigger than it is. Work ran late, a cold went round, life happened, and now the plan says one thing and your legs say another. The week is gone. What matters is what you do with the next one, and that is a much smaller decision than it feels like today.</p>
+
+    <h2>What one week actually costs</h2>
+    <p>A marathon build is typically 16 weeks or more. One missed week is about six percent of it. Fitness does not vanish in seven days; it fades slowly, and a single quiet week costs far less than the usual response to it. The expensive mistakes are the ones runners make afterwards: cramming the missed runs into the next week, stacking two long runs back to back, or turning every remaining day into a test of whether the fitness is still there. That is how a missed week turns into a missed month.</p>
+
+    <h2>What not to do</h2>
+    <ul>
+      <li><strong>Do not add the missed runs back.</strong> The mileage is gone and you do not need it back. Squeezing seven days of running into the next four is how a busy week becomes an injury.</li>
+      <li><strong>Do not double up long runs.</strong> Two long runs in one week was never in the plan for a reason.</li>
+      <li><strong>Do not re-run the missed week on top of this one.</strong> Your race date did not move, so the plan's later weeks still matter more than its earlier ones.</li>
+      <li><strong>Do not prove anything on the first run back.</strong> Make the first session an easy one, whatever the calendar says.</li>
+    </ul>
+
+    <h2>What to do instead</h2>
+    <ol>
+      <li><strong>Start with why you missed.</strong> Illness or injury is a different situation from a busy week. If you are ill or injured, advice from a qualified health professional comes first, especially if symptoms persist. A race date is not a reason to override that.</li>
+      <li><strong>If it was life, resume gently.</strong> Pick the next scheduled run, not the hardest one you missed. Keep it at the easy end and see how it feels.</li>
+      <li><strong>Look at the next long run honestly.</strong> If you had built up to a distance and then stopped, the next long run may need to be shorter than the plan says. Cutting it back is not failing the plan; it is running the plan the way it was meant to be run.</li>
+      <li><strong>Then carry on.</strong> One ordinary week, then the next. Marathon fitness is built in months, and it survives an unremarkable week.</li>
+    </ol>
+
+    <h2>If the plan itself feels too hard</h2>
+    <p>Sometimes the missed week is a symptom, not the problem. If the plan was already squeezing you before you stopped, that is worth fixing rather than pushing through:</p>
+    <ul>
+      <li><strong>Take an easier day when you need one.</strong> In Paceline, any run can be made easier for the day, with an undo if you change your mind.</li>
+      <li><strong>Change the days you run.</strong> The plan rebuilds around the days you actually have.</li>
+      <li><strong>Take a planned break.</strong> A holiday or a rough patch can be marked in the plan instead of fought against, and the plan works around it.</li>
+      <li><strong>Check your paces.</strong> If every easy run feels hard, the easy pace itself may be set wrong, and that is adjustable.</li>
+    </ul>
+    <p>A plan you can bend is one you can keep. The all-or-nothing version is the one that ends at week nine.</p>
+
+    <h2>What Paceline does when you miss a week</h2>
+    <p>Paceline is built around the assumption that weeks like this happen. When you miss runs, nothing resets and nobody scolds you. If the misses pile up, the app offers to rebuild the rest of the plan from today, keeping your race day, and it shows you the rebuilt plan for review before anything changes. When your recent training has been thin, it proposes trimming upcoming long runs rather than pretending you ran them. Every change waits for your yes.</p>
+    <p>The whole plan is free on Android, including the rebuild.</p>
+
+    <h2>Common questions</h2>
+    <div class="point"><strong>Should I run the missed week later?</strong> No. The plan moves on, and so should you. What you missed matters less than arriving at the next few weeks able to run them.</div>
+    <div class="point"><strong>Do I need to start the whole plan again?</strong> Almost never, for one week. Restarts and rebuilds are for longer gaps; <a href="/missed-weeks-training-plan/">what happens after several missed weeks</a>, with real numbers from a simulated marathon build, is on our missed-weeks page.</div>
+    <div class="point"><strong>Will one missed week ruin my marathon?</strong> No. Runners miss weeks. Plans that expect that, and adjust, are the ones people finish.</div>
+    <div class="point"><strong>What if I am under 12 weeks from race day?</strong> Fewer weeks means less room to compress. A rebuild may not be offered that late; the options then are skipping the missed runs and reviewing what remains. The missed-weeks page covers that case.</div>
+
+    <p>See also: <a href="/missed-weeks-training-plan/">missed weeks of training, and how the rebuild works</a>, and <a href="/easy-run-pace/">how to judge an easy run by effort</a> for the first week back.</p>
+
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.dk.paceline&amp;referrer=ref%3Dmissed-week-marathon%26utm_source%3Dsite%26utm_medium%3Dmissed-week-marathon">Get Paceline on Google Play</a>
+    <p class="fine">Paceline is on Google Play (Android).</p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Paceline</span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/training-plans/">Training plans</a>
+      <a href="/free-running-plan-app/">Free running plan app</a>
+      <a href="/missed-weeks-training-plan/">Missed weeks? Your plan adapts</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:hello@pacelinerun.com">hello@pacelinerun.com</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
