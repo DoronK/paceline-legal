@@ -435,6 +435,19 @@
     gap: 12px;
     margin: 0 0 14px;
   }
+  .hero-plans-link { display: none; }
+  @media (max-width: 720px) {
+    .hero-plans-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 8px;
+      color: var(--text-secondary);
+    }
+  }
+  @media (min-width: 561px) and (max-width: 720px) {
+    .hero-plans-link { flex-basis: 100%; }
+  }
   /* Microcopy that carries real meaning uses --text-secondary, not
      --text-faint: faint is ~2.4:1 on the light background, under AA. */
   .cta-note {
@@ -1016,6 +1029,7 @@
               </svg>
             </a>
             <a class="btn btn-ghost" href="#see-it">See the app</a>
+            <a class="hero-plans-link" href="/training-plans/">Training plans</a>
           </div>
           <p class="cta-note">Free on Google Play · Questions or feedback? <a href="mailto:hello@pacelinerun.com" style="color:inherit">Email us</a></p>
         </div>
