@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paceline — Leave a runner a voice message</title>
+<meta name="description" content="20 seconds, in your browser. No app, no account.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Leave a runner a voice message">
+<meta property="og:description" content="20 seconds, in your browser. No app, no account.">
+<meta property="og:image" content="https://pacelinerun.com/img/og-card.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400 600; font-display: swap; src: url(/fonts/inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 500 700; font-display: swap; src: url(/fonts/space-grotesk-latin.woff2) format("woff2"); }
+  :root { --bg:#F6F7F9; --surface:#FFFFFF; --divider:#E4E6EB; --text:#16181D; --muted:#62667A; --accent:#2D5BFF; --ring:#2D5BFF; --stop:#C62839; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F1115; --surface:#181B21; --divider:#2A2E37; --text:#F2F3F5; --muted:#A1A5B3; --ring:#6485FF; }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Inter", system-ui, sans-serif; }
+  main { max-width:440px; margin:0 auto; padding:20px 20px 40px; text-align:center; }
+  .wordmark { display:inline-flex; gap:8px; align-items:center; color:var(--text); text-decoration:none; font:600 1rem "Space Grotesk", system-ui, sans-serif; margin-bottom:24px; }
+  h1 { font:700 1.6rem/1.25 "Space Grotesk", system-ui, sans-serif; margin:0 0 10px; }
+  p { margin:0 0 14px; color:var(--muted); }
+  [hidden] { display:none !important; }
+  button, .button { font:600 1rem "Space Grotesk", system-ui, sans-serif; border-radius:999px; border:0; cursor:pointer; min-height:48px; }
+  .button, .primary { display:block; width:100%; background:var(--accent); color:#fff; padding:13px 20px; text-decoration:none; }
+  .primary:disabled { opacity:.5; cursor:default; }
+  .quiet { background:none; color:var(--accent); padding:8px 16px; }
+  .record { width:128px; height:128px; margin:18px auto 10px; display:grid; place-items:center; color:#fff; background:var(--accent); box-shadow:0 0 0 6px transparent; }
+  .record.on { background:var(--stop); box-shadow:0 0 0 6px var(--ring); }
+  .record .dot { width:40px; height:40px; border-radius:50%; background:#fff; }
+  .record.on .dot { border-radius:8px; width:34px; height:34px; }
+  .time { font-variant-numeric:tabular-nums; min-height:1.6em; }
+  input { width:100%; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--divider); border-radius:12px; padding:12px 14px; margin:4px 0 14px; }
+  label { display:block; text-align:left; font-weight:600; }
+  audio { width:100%; margin:6px 0 8px; }
+  .terms { font-size:.85rem; text-align:left; }
+  .terms a { color:var(--accent); }
+  .card { background:var(--surface); border:1px solid var(--divider); border-radius:16px; padding:20px; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="wordmark" href="/"><img src="/img/paceline-icon.png" alt="" width="22" height="22" style="border-radius:5px">Paceline</a>
+
+  <section id="loading"><p>Getting the run…</p></section>
+
+  <section id="record" hidden>
+    <h1>Leave <bdi data-runner></bdi> a voice message</h1>
+    <p><span data-label></span> on <span data-day></span>. <bdi data-runner></bdi> can't hear it until the run.</p>
+    <button type="button" class="record" id="mic" aria-label="Tap to record"><span class="dot"></span></button>
+    <p class="time" id="time" aria-live="polite">Up to 20 seconds</p>
+    <p>Stuck? Tell a joke, sing a line, or say what you'll eat together after.</p>
+    <p>No app. No account. Nothing is sent until you tap Send.</p>
+  </section>
+
+  <section id="review" hidden>
+    <h1>Sounds good?</h1>
+    <audio id="playback" controls></audio>
+    <button type="button" class="quiet" id="again">Record again</button>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="30" autocomplete="given-name">
+    <p class="terms">By sending, you agree to our <a href="/terms/" target="_blank">Terms</a> and <a href="/privacy/" target="_blank">Privacy Policy</a>. <bdi data-runner></bdi> can keep your message. We delete our copy 8 days after the run.</p>
+    <p class="terms">You must be 18 or older to record and send a message.</p>
+    <p id="sendError" role="alert" hidden>That didn't send. Your recording is still here.</p>
+    <button type="button" class="primary" id="send" disabled>Send to <bdi data-runner></bdi></button>
+  </section>
+
+  <section id="sent" hidden>
+    <h1>Sent. <bdi data-runner></bdi> has something to run for.</h1>
+    <p>It's sealed until <span data-day></span>'s run.</p>
+    <button type="button" class="quiet" id="unsend">Delete my message</button>
+  </section>
+
+  <section id="deleted" hidden><h1>Deleted. <bdi data-runner></bdi> won't get it.</h1></section>
+
+  <section id="closed" hidden><h1>This link is closed</h1><p>The run is done, or the runner closed it.</p></section>
+
+  <section id="offline" hidden><h1>That didn't load</h1><p>Check your connection.</p><button type="button" class="primary" id="retry">Try again</button></section>
+
+  <section id="cannot" hidden>
+    <h1>This browser can't record</h1>
+    <p>Allow the microphone for this site, or copy the link and open it in Chrome or Safari.</p>
+    <button type="button" class="primary" id="copy">Copy link</button>
+    <button type="button" class="quiet" id="tryMic">Try again</button>
+  </section>
+
+  <section id="promo" hidden><h1>Run with your friends in your ear</h1><p>Paceline builds you a free running plan. Friends leave voice messages you can only hear by running.</p></section>
+
+  <section id="plan" class="card" hidden>
+    <h1 style="font-size:1.15rem">Running something yourself?</h1>
+    <p id="planText">Get a free plan, then ask for your own messages.</p>
+    <a class="button" id="planLink" href="/training-plans/?ref=cheer">See the free plans</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://nbqpvojpxrzzfanzebnp.supabase.co/functions/v1/run-cheers';
+  // Local testing only (supabase/functions/run-cheers/dev_server.ts).
+  if (location.hostname === 'localhost') API = 'http://localhost:8787';
+  var MAX_SECONDS = 20;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var code = location.hash.slice(1);
+  var hasCode = /^[A-Za-z0-9_-]{43}$/.test(code);
+  var recorder = null, stream = null, chunks = [], take = null, timer = null, startedAt = 0;
+
+  function show(id, withPlan) {
+    var sections = document.querySelectorAll('main > section');
+    for (var i = 0; i < sections.length; i++) sections[i].hidden = sections[i].id !== id;
+    $('plan').hidden = !withPlan;
+  }
+  function fill(attr, value) {
+    var nodes = document.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = value;
+  }
+  function dayName(runOn) {
+    var p = runOn.split('-');
+    var day = new Date(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var days = Math.round((day - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    var options = days >= 0 && days <= 6 ? { weekday: 'long' } : { weekday: 'long', day: 'numeric', month: 'long' };
+    return day.toLocaleDateString('en-GB', options);
+  }
+  function call(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  }
+
+  // Storage can be missing (private mode, in-app browsers): deleting then
+  // only works until the page is closed.
+  var memory = null;
+  function remember(value) {
+    memory = value;
+    try {
+      if (value) localStorage.setItem('cheer:' + code, JSON.stringify(value));
+      else localStorage.removeItem('cheer:' + code);
+    } catch (e) {}
+  }
+  function recall() {
+    try { return JSON.parse(localStorage.getItem('cheer:' + code)) || memory; } catch (e) { return memory; }
+  }
+
+  function mimeType() {
+    if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return null;
+    var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+    return null;
+  }
+  function uuid() {
+    var b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+  function token() {
+    var b = crypto.getRandomValues(new Uint8Array(32));
+    return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+  }
+  function base64(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1]); };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function releaseMic() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+  }
+  function idle() {
+    $('mic').classList.remove('on');
+    $('mic').setAttribute('aria-label', 'Tap to record');
+    $('time').textContent = 'Up to 20 seconds';
+  }
+  function stop() {
+    clearInterval(timer);
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
+  }
+  function record() {
+    var type = mimeType();
+    if (!type) return show('cannot');
+    if (recorder && recorder.state === 'recording') return stop();
+    $('mic').disabled = true;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      $('mic').disabled = false;
+      stream = s;
+      chunks = [];
+      recorder = new MediaRecorder(s, { mimeType: type, audioBitsPerSecond: 48000 });
+      recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = function () {
+        releaseMic();
+        idle();
+        var mime = type.split(';')[0];
+        take = { blob: new Blob(chunks, { type: mime }), mime: mime, id: uuid(), token: token() };
+        if (!take.blob.size) return;
+        $('playback').src = URL.createObjectURL(take.blob);
+        $('sendError').hidden = true;
+        show('review');
+      };
+      recorder.start(1000);
+      startedAt = Date.now();
+      $('mic').classList.add('on');
+      $('mic').setAttribute('aria-label', 'Tap to stop');
+      var tick = function () {
+        var s = Math.floor((Date.now() - startedAt) / 1000);
+        if (s >= MAX_SECONDS) return stop();
+        $('time').textContent = s >= 17 ? '3 seconds left' : '0:' + (s < 10 ? '0' : '') + s + ' of 0:20 · Tap to stop';
+      };
+      tick();
+      timer = setInterval(tick, 250);
+    }).catch(function () {
+      $('mic').disabled = false;
+      releaseMic();
+      show('cannot');
+    });
+  }
+
+  function nameChanged() { $('send').disabled = !$('name').value.trim(); }
+  function send() {
+    var name = $('name').value.trim();
+    if (!name || !take) return;
+    $('send').disabled = true;
+    $('sendError').hidden = true;
+    base64(take.blob).then(function (audio) {
+      return call({ action: 'send', code: code, messageId: take.id, name: name, mime: take.mime, audio: audio, deleteToken: take.token });
+    }).then(function (res) {
+      if (res.ok) {
+        remember({ messageId: take.id, deleteToken: take.token });
+        return show('sent', true);
+      }
+      if (res.status === 404 || res.status === 410 || res.status === 409) return show('closed', true);
+      throw new Error('send');
+    }).catch(function () {
+      $('sendError').hidden = false;
+      $('send').disabled = false;
+      $('send').textContent = 'Try again';
+    });
+  }
+  function unsend() {
+    var mine = recall();
+    if (!mine) return;
+    $('unsend').disabled = true;
+    call({ action: 'unsend', messageId: mine.messageId, deleteToken: mine.deleteToken }).then(function (res) {
+      if (!res.ok) throw new Error('unsend');
+      remember(null);
+      show('deleted', true);
+    }).catch(function () { $('unsend').disabled = false; });
+  }
+
+  function load() {
+    show('loading');
+    call({ action: 'open', code: code }).then(function (res) {
+      if (res.status === 404 || res.status === 503) return show('closed', true);
+      if (!res.ok) throw new Error('open');
+      return res.json().then(function (run) {
+        fill('data-runner', run.runner);
+        fill('data-label', run.label);
+        fill('data-day', dayName(run.runOn));
+        if (recall()) return show('sent', true);
+        if (!run.accepting) return show('closed', true);
+        show(mimeType() ? 'record' : 'cannot');
+      });
+    }).catch(function () { show('offline'); });
+  }
+
+  $('mic').addEventListener('click', record);
+  $('again').addEventListener('click', function () { take = null; show('record'); });
+  $('name').addEventListener('input', nameChanged);
+  $('send').addEventListener('click', send);
+  $('unsend').addEventListener('click', unsend);
+  $('retry').addEventListener('click', load);
+  $('tryMic').addEventListener('click', function () { show('record'); });
+  $('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(location.href).then(function () { $('copy').textContent = 'Link copied'; });
+  });
+
+  // The install CTA and the same anonymous page/click counting as the home
+  // page: no cookies, no identifiers, never the link code.
+  var ref = new URLSearchParams(location.search).get('ref') === 'cheer-thanks' ? 'cheer-thanks' : 'cheer';
+  var link = $('planLink');
+  if (/android/i.test(navigator.userAgent)) {
+    link.href = 'https://play.google.com/store/apps/details?id=com.dk.paceline&referrer=' +
+      encodeURIComponent('ref=' + ref + '&utm_source=' + ref);
+    link.textContent = 'Get the free plan';
+  } else {
+    $('planText').textContent = 'See free plans from 5K to 100K. The app is on Android only for now.';
+    link.href = '/training-plans/?ref=' + ref;
+  }
+  function count(event, placement) {
+    if (navigator.doNotTrack === '1' || location.hostname === 'localhost') return;
+    fetch('https://nbqpvojpxrzzfanzebnp.supabase.co/rest/v1/landing_events', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'apikey': 'sb_publishable_Qa3Zofx6UGAefN3mzcBe1Q_CkMe-7PI', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ event: event, placement: placement, ref: ref })
+    }).catch(function () {});
+  }
+  link.addEventListener('click', function () {
+    if (/play\.google\.com/.test(link.href)) count('join_click', 'cheer');
+  });
+  count('page_view', null);
+
+  window.addEventListener('hashchange', function () { location.reload(); });
+  if (hasCode) load();
+  else show('promo', true);
+})();
+</script>
+</body>
+</html>
