@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a training plan feels too hard: the 30-day rule | Paceline</title>
+<meta name="description" content="Plans often break when one long run jumps past your recent longest. What a 5,205-runner study found, and how Paceline trims a long run you review.">
+<link rel="canonical" href="https://pacelinerun.com/training-plan-too-hard/"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paceline"><meta property="og:title" content="Why a training plan feels too hard: the 30-day rule | Paceline"><meta property="og:description" content="Plans often break when one long run jumps past your recent longest. What a 5,205-runner study found, and how Paceline trims a long run you review."><meta property="og:url" content="https://pacelinerun.com/training-plan-too-hard/"><meta property="og:image" content="https://pacelinerun.com/img/share/training-plan-too-hard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paceline guide to long-run jumps and the 30-day rule"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Self-hosted, OFL-licensed (see /fonts/OFL-*.txt). Variable woff2 subsets:
+     one file per family covers every weight the page uses, so the declared
+     `font-weight` ranges are what the browser interpolates across. */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url(/fonts/inter-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url(/fonts/inter-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(/fonts/space-grotesk-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url(/fonts/space-grotesk-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  /* Palette is Paceline's own AppColors, token-for-token. */
+  :root {
+    --bg: #F6F7F9;
+    --bg-alt: #F2F3F5;
+    --surface: #FFFFFF;
+    --surface-high: #F2F3F5;
+    --divider: #E4E6EB;
+    --outline: #7C8194;
+    --text-primary: #16181D;
+    --text-secondary: #62667A;
+    --text-faint: #A1A5B3;
+    --accent: #2D5BFF;
+    --accent-soft: rgba(45, 91, 255, 0.08);
+    --accent-soft-strong: rgba(45, 91, 255, 0.16);
+    --accent-glow: rgba(45, 91, 255, 0.14);
+    --bezel: #16181D;
+    --bezel-edge: rgba(255, 255, 255, 0.14);
+    --header-bg: rgba(246, 247, 249, 0.86);
+    --shadow-sm: 0 1px 2px rgba(16, 18, 29, 0.05);
+    --shadow-md: 0 10px 30px -14px rgba(16, 18, 29, 0.28);
+    --shadow-lg: 0 34px 70px -30px rgba(16, 18, 29, 0.38);
+
+    /* Electric Blue is the single accent. It stays #2D5BFF on filled
+       surfaces in *both* schemes -- same as the app's ColorScheme
+       (primary: electric, onPrimary: white, light and dark) -- because
+       white on #6485FF is only 3.31:1, under AA for a button label. */
+    --accent-solid: #2D5BFF;
+    --on-accent: #FFFFFF;
+
+    /* Workout-type identity colours, used sparingly as illustration. */
+    --easy: #34D399;
+    --tempo: #F5A524;
+    --interval: #FF5C7A;
+    --long: #2D5BFF;
+    --rest: #A1A5B3;
+
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --shell: 960px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0C10;
+      --bg-alt: #101218;
+      --surface: #16181D;
+      --surface-high: #1E2128;
+      --divider: #262932;
+      --outline: #6B7080;
+      --text-primary: #F2F3F5;
+      --text-secondary: #9296A3;
+      --text-faint: #5B5F6B;
+      --accent: #6485FF;
+      --accent-soft: rgba(100, 133, 255, 0.12);
+      --accent-soft-strong: rgba(100, 133, 255, 0.22);
+      --accent-glow: rgba(100, 133, 255, 0.20);
+      --bezel: #272B34;
+      --bezel-edge: rgba(255, 255, 255, 0.10);
+      --header-bg: rgba(11, 12, 16, 0.86);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+      --shadow-lg: 0 34px 70px -30px rgba(0, 0, 0, 0.9);
+      --rest: #5B5F6B;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; margin: 0; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .shell { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .masthead { padding: 22px 0 0; }
+  .site-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.92rem; }
+  .site-nav a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+  .site-nav a:hover { color: var(--text-primary); }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text-primary); text-decoration: none; }
+  h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.12; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  h2 { font-family: var(--font-display); font-size: 1.4rem; margin: 44px 0 8px; }
+  .checked { color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 24px; }
+  .summary { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+  .summary p { margin: 0; }
+  p, li { color: var(--text-primary); }
+  li { margin: 8px 0; }
+  ul { padding-left: 1.2rem; }
+  .point { margin: 18px 0; }
+  .point strong { font-family: var(--font-display); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--accent-solid); color: var(--on-accent); font-family: var(--font-display); font-weight: 600; text-decoration: none; margin-top: 8px; }
+  footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--divider); color: var(--text-secondary); font-size: 0.9rem; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+  .fine { color: var(--text-secondary); font-size: 0.88rem; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  .scroll { overflow-x: auto; }
+
+.watch-guide{max-width:800px}.watch-guide h2{margin-top:2rem}.watch-guide li{margin:.65rem 0}.watch-guide .eyebrow{font-size:.85rem;color:var(--text-secondary);margin:40px 0 0}.watch-guide h1{margin-top:8px}.lede{font-size:1.15rem;color:var(--text-secondary)}.watch-guide .cta{margin:2rem 0;padding:1.25rem;border:1px solid var(--divider);border-radius:16px}.watch-guide .btn{white-space:normal;text-align:center;max-width:100%}
+</style></head><body>
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">
+      <img src="/img/paceline-icon.png" alt="" width="22" height="22" style="border-radius:5px">
+      Paceline
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/training-plans/">Training plans</a>
+      <a href="https://play.google.com/store/apps/details?id=com.dk.paceline&amp;referrer=ref%3Dseo-30-day%26utm_source%3Dseo%26utm_medium%3Dseo-30-day%26utm_campaign%3Dseo-30-day">Get the app</a>
+    </nav>
+  </header>
+<main class="watch-guide">
+<p class="eyebrow">Paceline guide · Reviewed 30 December 2026</p>
+<h1>Why a training plan can feel too hard (and the 30-day long-run rule)</h1>
+<p class="lede">Most plans break in the same place: a week when the long run jumps further than your recent running supports. This page is about what the research says on single-run jumps, what it does not say, and how Paceline handles them.</p>
+<p>General information, not medical or coaching advice.</p>
+
+<h2>The week a plan stops fitting</h2>
+<p>A plan is written in advance for a runner who does every session. Real weeks are not like that. You miss a long run, travel, get sick, or come back from a break, and the plan keeps pointing at a distance you have not covered recently.</p>
+<p>The usual advice at that point is to watch your weekly mileage. The research on single runs suggests that is not where the risk sits.</p>
+
+<h2>What the research found</h2>
+<p>A 2025 cohort study followed 5,205 adult runners for up to 18 months using data from their Garmin devices (Frandsen et al., <em>British Journal of Sports Medicine</em>). It compared every run with the longest run that runner had done in the previous 30 days.</p>
+<ul>
+<li>A run 10-30% longer than that recent longest was associated with a 64% higher rate of overuse injury (hazard ratio 1.64, 95% CI 1.31 to 2.05).</li>
+<li>A run 30-100% longer: 52% higher (1.52, 95% CI 1.16 to 2.00).</li>
+<li>A run more than double: 128% higher (2.28, 95% CI 1.50 to 3.48).</li>
+<li>Week-to-week changes in mileage showed no relationship with injury in the same study.</li>
+</ul>
+<p>In that cohort, 1,820 of the 5,205 runners (35%) reported an overuse injury.</p>
+
+<h2>The weekly 10% rule has weaker support</h2>
+<p>The familiar "increase weekly distance by no more than 10%" is often presented as settled. It is not. A 2022 systematic review pooling 23,047 runners (Fredette et al., <em>Journal of Athletic Training</em>) found the evidence on distance, frequency and intensity inconsistent, and concluded that no progression rule could be justified from it, including the 10% rule.</p>
+<p>That is why the 30-day comparison is the more useful one to watch: it is about one session against your own recent longest, not a fixed percentage of a week.</p>
+
+<h2>What this does not say</h2>
+<ul>
+<li>These are associations in an observational cohort, not proof that a longer run causes an injury.</li>
+<li>Injuries were self-reported, and the cohort was mostly established runners (average age 45.8, 22% female), so the numbers say less about someone in their first weeks of running.</li>
+<li>Nothing here shows that any app, plan or coaching service injures more runners than another.</li>
+<li>Keeping your long runs close to your recent longest does not guarantee you will avoid injury. Sleep, previous injuries, strength and luck all matter.</li>
+</ul>
+
+<h2>What Paceline does</h2>
+<p>Paceline watches two things about your own recent training:</p>
+<ol>
+<li><strong>Completion:</strong> you finished less than 60% of the workouts in the plan over the last 21 days.</li>
+<li><strong>Recent long runs:</strong> your logged long runs have been shorter than the plan assumed, or you have not logged a run recently.</li>
+</ol>
+<p>When one of those is true, Paceline looks at your longest run in the last 30 days and offers to trim the long runs scheduled in the next 14 days so they stay closer to it, aiming to bring each one back to about 1.1x that distance rather than letting the plan carry on as if you had kept up.</p>
+<p>You see the change first, as a sheet called "A gentler build", with your longest recent run, which runs it would shorten, and the reason. You can keep your plan exactly as it is. A trim you accept can be undone, and the trim never adds distance to your week.</p>
+<p>Separately, and only if you connect Health Connect, Paceline can propose the same kind of trim when your recovery signals say you are run down. That is a different trigger, based on your HRV, resting heart rate and time in bed rather than your running history.</p>
+
+<h2>If your plan already feels too hard</h2>
+<p>You do not need to cram in the runs you missed. Look at the next run's distance and effort against what you can manage now rather than the calendar, and read <a href="/missed-weeks-training-plan/">what to do after missed weeks</a> before you decide to rebuild or skip ahead. If you are returning from injury or illness, or you have a health concern, get individual advice.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Frandsen JS, Hulme A, Parner ET, et al. How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study. <em>British Journal of Sports Medicine</em>. 2025;59(17):e109380. doi:10.1136/bjsports-2024-109380</li>
+<li>Fredette A, Roy JS, Perreault K, Dupuis F, Esculier JF. The association between running injuries and training parameters: a systematic review. <em>Journal of Athletic Training</em>. 2022;57(7):650-671. doi:10.4085/1062-6050-0195.21</li>
+</ul>
+</main>
+  <footer>
+    <span>&copy; 2026 Paceline</span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/training-plans/">Training plans</a>
+      <a href="/free-running-plan-app/">Free running plan app</a>
+      <a href="/missed-weeks-training-plan/">Missed weeks? Your plan adapts</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:hello@pacelinerun.com">hello@pacelinerun.com</a>
+    </div>
+  </footer>
+</div>
+</body></html>
