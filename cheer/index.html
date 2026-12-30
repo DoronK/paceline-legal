@@ -74,11 +74,12 @@
     <h1>Sent. <bdi data-runner></bdi> has something to run for.</h1>
     <p>It's sealed until <span data-day></span>'s run.</p>
     <button type="button" class="quiet" id="unsend">Delete my message</button>
+    <p class="terms">Something wrong with this link? <a class="report" href="mailto:hello@pacelinerun.com">Report it</a> and tell us what happened.</p>
   </section>
 
   <section id="deleted" hidden><h1>Deleted. <bdi data-runner></bdi> won't get it.</h1></section>
 
-  <section id="closed" hidden><h1>This link is closed</h1><p>The run is done, or the runner closed it.</p></section>
+  <section id="closed" hidden><h1>This link is closed</h1><p>The run is done, or the runner closed it.</p><p class="terms">Something wrong with this link? <a class="report" href="mailto:hello@pacelinerun.com">Report it</a> and tell us what happened.</p></section>
 
   <section id="offline" hidden><h1>That didn't load</h1><p>Check your connection.</p><button type="button" class="primary" id="retry">Try again</button></section>
 
@@ -276,6 +277,15 @@
   $('name').addEventListener('input', nameChanged);
   $('send').addEventListener('click', send);
   $('unsend').addEventListener('click', unsend);
+  // Report (#3212 pre-switch-on list): a real address a person can write to,
+  // carrying only the link code they already hold -- never the delete token.
+  (function () {
+    var href = 'mailto:hello@pacelinerun.com'
+        + '?subject=' + encodeURIComponent('Cheer link report')
+        + '&body=' + encodeURIComponent('The message link code is ' + code + '.\n\nWhat went wrong: ');
+    var links = document.querySelectorAll('a.report');
+    for (var i = 0; i < links.length; i++) links[i].href = href;
+  })();
   $('retry').addEventListener('click', load);
   $('tryMic').addEventListener('click', function () { show('record'); });
   $('copy').addEventListener('click', function () {
