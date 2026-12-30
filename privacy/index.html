@@ -375,7 +375,7 @@
       Paceline
     </div>
     <a class="masthead-nav" href="/training-plans/">Training plans</a>
-    <div class="masthead-meta">Privacy Policy<br>Last updated Dec 28, 2026</div>
+    <div class="masthead-meta">Privacy Policy<br>Last updated Dec 30, 2026</div>
   </header>
 
   <div class="hero">
@@ -818,6 +818,32 @@
         </div>
 
         <div class="field">
+          <h3>Messages from friends — optional</h3>
+          <p>
+            If you ask friends for a message before a run, we store the link
+            you made: the run's day, the first name you chose to show, and a
+            short label such as "5 km run". Friends open the link in a
+            browser. They need no app and no account. A friend records up to
+            20 seconds of audio, types the name they want shown, and agrees
+            to our Terms and this policy when they tap Send. We store that
+            recording, that name and the time it was sent. Nothing leaves a
+            friend's browser until they tap Send.
+          </p>
+          <p>
+            Only you can hear the messages, and only after you run: they stay
+            sealed until the run is recorded. The app downloads them to your
+            phone. On our server the link and its messages are deleted 8 days
+            after the run.
+          </p>
+          <p>
+            You can delete or report any message from the app, and closing
+            the link stops new ones. A friend can delete their own message
+            from the same page. Deleting your account deletes every message
+            and link.
+          </p>
+        </div>
+
+        <div class="field">
           <h3>AI-tailored plans — optional, Paceline Pro</h3>
           <p>
             If you choose the AI-tailored plan option, our server sends
@@ -987,6 +1013,7 @@
           <li>Verify and grant Paceline Pro subscription access.</li>
           <li>Show you reminders you've asked for.</li>
           <li>Show your plan in your calendar app, if you turn on the calendar feed.</li>
+          <li>Deliver voice messages from your friends to you, and only during or after the run they were recorded for.</li>
           <li>Check that reminders reach your phone, using whether each one was shown.</li>
           <li>Keep sign-in secure and find and fix crashes and bugs.</li>
           <li>Understand how the app is used, so we can improve it.</li>
@@ -1009,7 +1036,9 @@
           Your profile and plan data is stored with our backend provider,
           Supabase, which hosts our database and authentication. Supabase
           acts as our data processor and doesn't use your data for its own
-          purposes.
+          purposes. Friends' voice messages and their names are stored with
+          the same provider, in a private store that only our server can
+          read; the app fetches them for you.
         </p>
       </section>
 
@@ -1089,8 +1118,10 @@
           never signed in are deleted after 90 days. Data kept only on your
           device (recovery summaries, heart rate and speed for each run,
           on-device reminders, the install ID)
-          is removed when you uninstall the app. Crash reports are deleted
-          automatically by Sentry after at most 90 days.
+          is removed when you uninstall the app. Friends' messages are kept
+          on our server until 8 days after the run, and on your phone until
+          you delete them, sign out or uninstall the app. Crash reports are
+          deleted automatically by Sentry after at most 90 days.
         </p>
         <p>
           To delete your account, open the app and go to You&nbsp;→&nbsp;Settings&nbsp;→&nbsp;Delete&nbsp;account (in earlier app versions, without the Settings step). This permanently removes
@@ -1134,7 +1165,9 @@
         <h2>Children's privacy</h2>
         <p>
           Paceline is not directed at children under 13, and we do not
-          knowingly collect information from children under 13.
+          knowingly collect information from children under 13. Friends who
+          record a message must be 18 or older; we say so on the page they
+          record from.
         </p>
       </section>
 
